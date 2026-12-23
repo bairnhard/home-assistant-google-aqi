@@ -6,77 +6,61 @@
 A custom integration for Home Assistant to monitor air quality using Google’s Air Quality API. This integration fetches current air quality data and provides forecasts for up to 96 hours in the future.
 
 ## Features
-- **Real-time Air Quality Monitoring**:
-  - Current air quality index (AQI)
-  - Pollutants: PM2.5, PM10, CO, NO₂, O₃, SO₂, and more
-  - Health recommendations based on AQI levels
-- **Forecasting**:
-  - Up to 96 hours of hourly air quality forecasts
-  - Provides forecasted AQI and dominant pollutants
-- **Attributes**:
-  - Includes pollutant sources, effects, and additional metadata (configurable)
+- Universal AQI and the dominant pollutant
+- Sensors for PM2.5, PM10, CO, NO2, O3 and SO2
+- The local AQI of your country (for example US EPA or German UBA) as `index_<code>` attributes
+- Hourly forecast of the Universal AQI for up to 96 hours
+- Health recommendations, and optionally sources and effects of each pollutant
+
+Requires Home Assistant 2025.8 or newer.
 
 ## Installation
 
-### Using HACS
-1. Open HACS in your Home Assistant instance.
-2. Go to **Integrations** and click **+ Explore & Download Repositories**.
-3. Add this repository as a custom repository: `https://github.com/bairnhard/home-assistant-google-aqi`.
-4. Search for **Google AQI** and install the integration.
+### HACS
+1. In HACS, open the menu and choose **Custom repositories**.
+2. Add `https://github.com/bairnhard/home-assistant-google-aqi` with the type **Integration**.
+3. Download **Google AQI** and restart Home Assistant.
 
-### Manual Installation
-1. Download the latest release from the [Releases page](https://github.com/bairnhard/home-assistant-google-aqi/releases).
-2. Extract the contents into your Home Assistant `custom_components/google_aqi/` directory.
-3. Restart Home Assistant.
+### Manual
+Copy `custom_components/google_aqi` from the [latest release](https://github.com/bairnhard/home-assistant-google-aqi/releases) into your `config/custom_components/` folder and restart Home Assistant.
 
 ## Configuration
+Go to **Settings** > **Devices & services** > **Add integration** and search for **Google AQI**.
 
-1. Go to **Settings** > **Devices & Services** > **+ Add Integration**.
-2. Search for **Google AQI** and click to configure.
-3. Enter the following details:
-   - **API Key**: Your Google Air Quality API key.
-   - **Latitude** and **Longitude**: The location for air quality monitoring. (your home location by default)
-   - **Current Update Interval (hours)**: How often to fetch current air quality data (default: 1 hour, range: 1–24 hours).
-   - **Forecast Update Interval (hours)**: How often to fetch forecast data (default: 6 hours, range: 1–24 hours).
-   - **Forecast Length (hours)**: Number of hours to forecast (default: 24 hours, max: 96 hours).
-   - **Get Additional Info?**: Check to include pollutant sources and effects in attributes.
+| Setting | Meaning | Default |
+|---|---|---|
+| API key | Key with the Air Quality API enabled | |
+| Location | Picked on a map | your home |
+| Update interval | Hours between requests for current values (1 to 24) | 3 |
+| Forecast interval | Hours between forecast requests (1 to 24) | 6 |
+| Forecast length | Hours of forecast (1 to 96) | 48 |
+| Sources and effects | Adds text attributes to the pollutant sensors | off |
 
-4. Save the configuration.
+To change settings later, choose **Reconfigure** in the menu of the integration entry. To refresh now, call `homeassistant.update_entity` on the AQI sensor.
 
-## Attributes
+Google bills the Air Quality API per request. Each forecast update can take several requests, one for every page of results.
 
-### Current Data
-- **Air Quality Index (AQI)**: Universal AQI based on pollutants.
-- **Pollutants**:
-  - `pm25`, `pm10`, `co`, `no2`, `o3`, `so2`
-  - Attributes: `value`, `unit`, `sources`, `effects` (optional)
-- **Indices**:
-  - `index_uaqi`: AQI value, category, and dominant pollutant
-  - `index_deu_uba` (if applicable): Localized AQI index or any other local index.
-- **Metadata**:
-  - `region`
-  - `last_update`
+## Attributes of the AQI sensor
+The Universal AQI runs from 0 to 100, and higher is better. Local indices use their own scales.
 
-### Forecast Data
-- **Forecast**: A list of dictionaries for up to 96 hours, each containing:
-  - `datetime`: Forecast hour (UTC)
-  - `aqi`: Forecasted AQI
-  - `dominant_pollutant`: Forecasted dominant pollutant
+- `category`, `dominant_pollutant`, `region`, `last_update`, `health_recommendations`
+- `index_uaqi`, plus the local index such as `index_usa_epa` or `index_deu_uba`, each with `aqi`, `category` and `dominant_pollutant`
+- `forecast`: a list with `datetime` (UTC), `aqi` and `dominant_pollutant`
+- `last_current_api_call`, `next_current_api_call`, `current_api_status`
+- `last_forecast_api_call`, `next_forecast_api_call`, `forecast_api_status`
 
-### API Call Timestamps
-- **Current API**:
-  - `last_current_api_call`
-  - `next_current_api_call`
-  - `current_api_status`: `successful` or `error`
-- **Forecast API**:
-  - `last_forecast_api_call`
-  - `next_forecast_api_call`
-  - `forecast_api_status`: `successful` or `error`
+`forecast` and `health_recommendations` are not stored in the recorder database.
 
 ### API Key Setup
 1. Go to the Google Cloud Console.
 2. Create a project and enable the Air Quality API.
 3. Generate an API key and add it to the integration configuration.
+
+### Development
+```bash
+pip install pytest-homeassistant-custom-component
+python -m pytest
+```
 
 ### Issues & Feature Requests
 If you encounter any issues or have feature requests, please open an issue on the GitHub repository.

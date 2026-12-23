@@ -1,5 +1,5 @@
 {
-    "name": "Google AQI",
-    "content_in_root": false,
-    "render_readme": true
+  "name": "Google AQI",
+  "homeassistant": "2025.8.0",
+  "render_readme": true
 }

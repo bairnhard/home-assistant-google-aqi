@@ -1,37 +1,44 @@
 {
-  "title": "Google AQI",
   "config": {
     "step": {
       "user": {
-        "title": "Google AQI Configuration",
-        "description": "Enter the configuration details for Google AQI.",
+        "title": "Add a location",
         "data": {
-          "api_key": "API Key",
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "interval": "Update Interval (hours)",
-          "forecast_interval": "Forecast Interval (hours)",
-          "forecast_length": "Forecast Length (hours)",
-          "get_additional_info": "Include Additional Info"
+          "api_key": "API key",
+          "location": "Location",
+          "interval": "Update interval (hours)",
+          "forecast_interval": "Forecast interval (hours)",
+          "forecast_length": "Forecast length (hours)",
+          "get_additional_info": "Include pollutant sources and effects"
+        }
+      },
+      "reconfigure": {
+        "title": "Change settings",
+        "data": {
+          "api_key": "API key",
+          "location": "Location",
+          "interval": "Update interval (hours)",
+          "forecast_interval": "Forecast interval (hours)",
+          "forecast_length": "Forecast length (hours)",
+          "get_additional_info": "Include pollutant sources and effects"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key needed",
+        "description": "Google rejected the API key.",
+        "data": {
+          "api_key": "API key"
         }
       }
     },
     "error": {
-      "max_length_96": "Forecast length cannot exceed 96 hours.",
-      "invalid_update_interval": "Update interval must be between 3 and 24 hours.",
-      "invalid_forecast_interval": "Forecast interval must be between 1 and 24 hours."
-    }
-  },
-  "services": {
-    "refresh_aqi_data": {
-      "name": "Refresh AQI Data",
-      "description": "Manually refresh the AQI data from the Google API.",
-      "fields": {
-        "force": {
-          "name": "Force Refresh",
-          "description": "Force a refresh, even if the update interval hasn't passed."
-        }
-      }
+      "invalid_auth": "Google rejected the key. Check the key and that the Air Quality API is enabled.",
+      "cannot_connect": "The request to Google failed. Check the location and your connection."
+    },
+    "abort": {
+      "already_configured": "This location is already configured.",
+      "reconfigure_successful": "Settings saved.",
+      "reauth_successful": "API key updated."
     }
   }
 }

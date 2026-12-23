@@ -1,37 +1,44 @@
 {
-  "title": "Google AQI",
   "config": {
     "step": {
       "user": {
-        "title": "Google AQI Konfiguration",
-        "description": "Gib die Konfigurationsdetails für Google AQI ein.",
+        "title": "Standort hinzufügen",
         "data": {
-          "api_key": "API-Key",
-          "latitude": "Breitengrad",
-          "longitude": "Längengrad",
+          "api_key": "API-Schlüssel",
+          "location": "Standort",
           "interval": "Aktualisierungsintervall (Stunden)",
           "forecast_interval": "Prognoseintervall (Stunden)",
           "forecast_length": "Prognoselänge (Stunden)",
-          "get_additional_info": "Zusätzliche Informationen einbeziehen"
+          "get_additional_info": "Quellen und Wirkungen der Schadstoffe einbeziehen"
+        }
+      },
+      "reconfigure": {
+        "title": "Einstellungen ändern",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "location": "Standort",
+          "interval": "Aktualisierungsintervall (Stunden)",
+          "forecast_interval": "Prognoseintervall (Stunden)",
+          "forecast_length": "Prognoselänge (Stunden)",
+          "get_additional_info": "Quellen und Wirkungen der Schadstoffe einbeziehen"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer API-Schlüssel nötig",
+        "description": "Google hat den API-Schlüssel abgelehnt.",
+        "data": {
+          "api_key": "API-Schlüssel"
         }
       }
     },
     "error": {
-      "max_length_96": "Die Prognoselänge darf 96 Stunden nicht überschreiten.",
-      "invalid_update_interval": "Das Aktualisierungsintervall muss zwischen 3 und 24 Stunden liegen.",
-      "invalid_forecast_interval": "Das Prognoseintervall muss zwischen 1 und 24 Stunden liegen."
-    }
-  },
-  "services": {
-    "refresh_aqi_data": {
-      "name": "AQI-Daten aktualisieren",
-      "description": "Manuelles Abrufen der aktuellen AQI-Daten.",
-      "fields": {
-        "force": {
-          "name": "Erneut erzwingen",
-          "description": "Erzwingt eine Aktualisierung, auch wenn das Intervall noch nicht abgelaufen ist."
-        }
-      }
+      "invalid_auth": "Google hat den Schlüssel abgelehnt. Prüfe den Schlüssel und ob die Air Quality API aktiviert ist.",
+      "cannot_connect": "Die Anfrage an Google ist fehlgeschlagen. Prüfe Standort und Verbindung."
+    },
+    "abort": {
+      "already_configured": "Dieser Standort ist bereits eingerichtet.",
+      "reconfigure_successful": "Einstellungen gespeichert.",
+      "reauth_successful": "API-Schlüssel aktualisiert."
     }
   }
 }
