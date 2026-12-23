@@ -1,7 +1,0 @@
-# Define custom services for the integration
-refresh_aqi_data:
-  description: "Refresh the AQI data manually."
-  fields:
-    force:
-      description: "Force a refresh, even if the update interval hasn't passed."
-      example: true
